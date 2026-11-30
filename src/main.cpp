@@ -3,7 +3,7 @@
 #include "game.hpp"
 #include "render_game.hpp"
 #include "assets.hpp"
-
+#include "assert.h"
 #include "misc.hpp"
 
 
@@ -33,13 +33,13 @@ int main(void)
     };
     // have to call to load the texture properly
     lvl::load(INSTANCE.current_level, TEST_LEVEL);
-    //Texture2D t = ldtx(SPRITE_SHEET, "ian", INTERNAL_RES_X, INTERNAL_RES_Y);
-    
+    assert(data_integrity_test1(SPRITE_SHEET_PATH) == true);    
     while (!WindowShouldClose())
     {
 
         if(IsKeyPressed(KEY_ESCAPE)) break;
-        
+        //if(IsKeyDown(KEY_LEFT)) INSTANCE.player.width--;
+        //if(IsKeyDown(KEY_RIGHT)) INSTANCE.player.width++;
         game::run(INSTANCE);
         //draw_track_photo(t);
     }

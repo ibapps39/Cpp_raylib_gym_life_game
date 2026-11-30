@@ -39,7 +39,7 @@ Vec2i operator*(Vec2i v, float i)
 }
 
 // Constants
-inline constexpr Vec2 UP = { 0.0f, -1.0f };
+
 
 inline constexpr int INTERNAL_RES_X = 600;
 inline constexpr int INTERNAL_RES_Y = 600;
@@ -56,8 +56,18 @@ extern int EXTERNAL_RESOLUTION_X;
 extern int EXTERNAL_RESOLUTION_Y;
 extern Vec2i EXTERNAL_RES;
 
-#define WSAD_DOWN ((IsKeyDown(KEY_W))||(IsKeyDown(KEY_S))||(IsKeyDown(KEY_A))||(IsKeyDown(KEY_D)))
-#define AD_DOWN (IsKeyDown(KEY_A) || IsKeyDown(KEY_D))
-#define SHIFT_DOWN (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
 
-#define INVENTORY_KEY KEY_I
+KeyboardKey MOV_UP_KEY    = KEY_W;
+KeyboardKey MOV_DOWN_KEY  = KEY_S;
+KeyboardKey MOV_LEFT_KEY  = KEY_A;
+KeyboardKey MOV_RIGHT_KEY = KEY_D;
+KeyboardKey RUN_KEY = KEY_RIGHT_SHIFT;
+KeyboardKey RUN_KEY_2 = KEY_RIGHT_SHIFT;
+KeyboardKey INV_KEY = KEY_I;
+
+
+#define MOV_KEY_DOWN (IsKeyDown(MOV_UP_KEY) || IsKeyDown(MOV_DOWN_KEY) || IsKeyDown(MOV_LEFT_KEY) || IsKeyDown(MOV_RIGHT_KEY))
+#define LR_DOWN (IsKeyDown(MOV_KEY_LEFT) || IsKeyDown(MOV_RIGHT_KEY))
+#define SHIFT_DOWN (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
+#define RUN_DOWN (IsKeyDown(RUN_KEY) || IsKeyDown(RUN_KEY_2))
+#define INVENTORY_KEY INV_KEY

@@ -2,26 +2,23 @@
 #include "common.hpp"
 #include <string>
 #include <array>
-#include <assert.h>
+
 
 #define TEXTURES_PATH "./resources/textures/"
 #define PORTRAIT_PATH "./resources/textures/portraits/"
-#define BODY_PATH "./resources/textures/bodies/"
 #define LEVELS_PATH "./resources/textures/levels/"
 #define SPRITE_SHEET_PATH "./resources/textures/sprite_sheets/"
 
 typedef enum ASSET
 {
-    BODY,
     PORTRAIT,
     LEVEL,
-    SPRITE_SHEET,
-    BACK_SHEET
+    SPRITE_SHEET
 } Asset_t;
 
 
-static std::array<std::string, 5> asset_t_ext = {"_body", "_portrait", "_level", "_sprite_sheet", "_back_sprite_sheet"};
-static std::array<const char *, 4> asset_t_path = {BODY_PATH, PORTRAIT_PATH, LEVELS_PATH, SPRITE_SHEET_PATH};
+static std::array<std::string, 3> asset_t_ext = {"_portrait", "_level", "_sprite_sheet"};
+static std::array<const char *, 3> asset_t_path = {PORTRAIT_PATH, LEVELS_PATH, SPRITE_SHEET_PATH};
 
 inline std::string path_result;
 
@@ -38,10 +35,33 @@ inline const char *get_path(Asset_t type, std::string name, std::string file_ext
 
 inline Texture2D LoadTexture(Asset_t ast, std::string name, int sx, int sy)
 {
-    assert( IsImageValid( LoadImage(get_path(SPRITE_SHEET, "ian", ".png")) ) == true );
     Image img = LoadImage(get_path(ast, name, ".png"));
     ImageResize(&img, sx, sy);
     Texture2D t = LoadTextureFromImage(img);
     UnloadImage(img);
     return t;
+}
+
+bool data_integrity_test1(const char* img_dir)
+{
+    FilePathList fpl = LoadDirectoryFiles(img_dir);
+    for (size_t i = 0; i < fpl.count; i++)
+    {
+        Image img = LoadImage(fpl.paths[i]);
+        
+        if(!IsImageValid(img))
+        {
+            std::printf("%s is not valid img @ %s\n", fpl.paths[i], img_dir);
+            return false;
+        }
+        Texture2D t = LoadTextureFromImage(img);
+        if(!IsTextureValid(t))
+        {
+            std::printf("%s is not valid texture @ %s\n", fpl.paths[i], img_dir);
+            return false;
+        }
+        UnloadImage(img);
+        UnloadTexture(t);
+    }
+    return true;
 }

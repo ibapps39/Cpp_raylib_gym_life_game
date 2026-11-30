@@ -16,47 +16,30 @@ typedef struct MASTER_RENDER
 
 namespace render_game
 {
-    inline signed char flip()
-    {
-        if (IsKeyDown(KEY_A))
-            return -1;
-        return 1;
-    }
 
     void draw(Player &p)
     {
-        static signed char f = flip();
-        // DrawTexture(p.body_texture, p.pos.x, p.pos.y, WHITE);
         Rectangle src = {};
-        src.x = 0.0f;
-        src.y = 0.0f;
-        src.width = f * p.body_texture.width;
-        src.height = p.body_texture.height;
+        src.x = p.ssr.x;
+        src.y = p.ssr.y;
+        src.width = p.ssr.width;
+        src.height = p.ssr.height;
+        
         Rectangle dst = {};
         dst.x = p.pos.x;
         dst.y = p.pos.y;
         dst.width = p.width;
         dst.height = p.height;
-        DrawTexturePro(p.body_texture, src, dst, {0.0f, 0.0f}, 0, WHITE);
+
+        DrawTexturePro(p.sprite_sheet, src, dst, {0.0f, 0.0f}, 0, WHITE);
     }
     void draw(Level &l)
     {
         DrawTexture(l.tex, 0, 0, WHITE);
     }
-    // uses sprite sheet rectangle, ssr
-    void draw(Texture2D &sprite_sheet, Player &p)
+    void update_ssr(Rectangle& ssr, Vec2 dir)
     {
-        Rectangle dst = {};
-        dst.x = p.pos.x;
-        dst.y = p.pos.y;
-        dst.width = p.width;
-        dst.height = p.height;
-        DrawTexturePro(sprite_sheet, p.ssr, dst, {0, 0}, 0, WHITE);
-    }
-    void update_ssr(Rectangle& ssr)
-    {
-        static signed char f = flip();
-        ssr.width *= f;
+        ssr.width = fabsf(ssr.width) * (dir.x);
     }
     master_render render_setup(const Vec2i internal_res, const Vec2i output_res = EXTERNAL_RES)
     {
@@ -80,30 +63,22 @@ namespace render_game
         mr.dst.width = EXTERNAL_RES.x;
         mr.dst.height = EXTERNAL_RES.y;
     }
-    void render(master_render &mr, level &l, Player &player)
+    void render(master_render &mr, level &l, Player &player, bool& inventory_state)
     {
-        update_ssr(player.ssr);
-        if (IsWindowResized())
-            update(mr);
-        static bool draw_interface = false;
-        if (IsKeyPressed(KEY_I))
-            draw_interface = !draw_interface;
+        
+        if (IsWindowResized()) { update(mr); }
         // assemble/compose texture
         BeginTextureMode(mr.master_texture);
-        draw(l);
-        //draw(player);
-        if(player.dir.y >= 0 )
-        { draw(player.sprite_sheet, player); 
-        } else { 
-            draw(player.back_sheet, player); 
-        }
-        if (draw_interface) { interface::draw(player); }
+            draw(l);
+            draw(player);
+            INTERFACE:
+            if (inventory_state) { interface::draw(player); }
         EndTextureMode();
 
         // draw the renderingtexture2d
         BeginDrawing();
-        ClearBackground(BLACK);
-        DrawTexturePro(mr.master_texture.texture, mr.src, mr.dst, {0, 0}, 0, WHITE);
+            ClearBackground(BLACK);
+            DrawTexturePro(mr.master_texture.texture, mr.src, mr.dst, {0, 0}, 0, WHITE);
         EndDrawing();
     }
 }

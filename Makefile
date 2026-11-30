@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -g -O3 -Wall -std=c++17 -Wno-missing-braces
+CFLAGS = -g -O3 -Wall -std=c++17 -Wno-missing-braces -ferror-limit=1
 RAYLIB_PREFIX = /opt/homebrew/opt/raylib
 LDFLAGS = -L$(RAYLIB_PREFIX)/lib -lraylib
 INCLUDE_FOLDER = ./include

@@ -4,7 +4,6 @@
 
 inline Texture2D ldtx(Asset_t ast, std::string name, int sx, int sy)
 {
-    assert( IsImageValid( LoadImage(get_path(SPRITE_SHEET, "ian", ".png")) ) == true );
     Image img = LoadImage(get_path(ast, name, ".png"));
     ImageResize(&img, sx, sy);
     Texture2D t = LoadTextureFromImage(img);

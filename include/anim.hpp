@@ -8,19 +8,17 @@ typedef enum ANIM_TYPES
 {
     IDLE,
     WALK,
-    RUN,
-    BACK
+    RUN
 } anim_t;
-static const unsigned char n_anim = 4;
+static const unsigned char n_anim = 3;
 
-inline anim_t determine_animation()
+inline anim_t determine_animation(bool disp)
 {
-
-        if(SHIFT_DOWN && WSAD_DOWN)
+        if(SHIFT_DOWN && disp)
         {
             return RUN;
         }
-        if(WSAD_DOWN)
+        if(disp)
         {
             return WALK;
         }
@@ -120,7 +118,7 @@ typedef enum CHARACTERS
     IAN
 } ppl;
 constexpr unsigned char people_count = 1;
-std::array<AnimSpriteSheet, n_anim> ian_animations_array = {IAN_IDLE, IAN_WALK, IAN_RUN, IAN_RUN_BACK};
+std::array<AnimSpriteSheet, n_anim> ian_animations_array = {IAN_IDLE, IAN_WALK, IAN_RUN};
 std::array<std::array<AnimSpriteSheet, n_anim>, people_count> peeps_sheets = {ian_animations_array};
 AnimSpriteSheet& get_person_anisheet(ppl person, anim_t type)
 {
@@ -135,7 +133,7 @@ namespace anim
             return LoadTexture(SPRITE_SHEET, name, INTERNAL_RES_X, INTERNAL_RES_Y);
         }
         // this is what moves the ssr
-        void animate(Rectangle& r, AnimState& as, const AnimSpriteSheet& s, const float dt)
+        void animate(Rectangle& r, AnimState& as, const AnimSpriteSheet& s, bool moving, const float dt)
         {
             const float ft = s.frame_timing;
             as.timer+=dt;
