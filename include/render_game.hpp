@@ -22,7 +22,7 @@ namespace render_game
         Rectangle src = {};
         src.x = p.ssr.x;
         src.y = p.ssr.y;
-        src.width = p.ssr.width;
+        src.width = abs(p.dir.x) > 0 ? p.ssr.width * p.dir.x : p.ssr.width;
         src.height = p.ssr.height;
         
         Rectangle dst = {};
@@ -36,10 +36,6 @@ namespace render_game
     void draw(Level &l)
     {
         DrawTexture(l.tex, 0, 0, WHITE);
-    }
-    void update_ssr(Rectangle& ssr, Vec2 dir)
-    {
-        ssr.width = fabsf(ssr.width) * (dir.x);
     }
     master_render render_setup(const Vec2i internal_res, const Vec2i output_res = EXTERNAL_RES)
     {
@@ -71,7 +67,7 @@ namespace render_game
         BeginTextureMode(mr.master_texture);
             draw(l);
             draw(player);
-            INTERFACE:
+            // INTERFACE:
             if (inventory_state) { interface::draw(player); }
         EndTextureMode();
 

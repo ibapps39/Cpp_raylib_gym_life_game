@@ -67,7 +67,7 @@ KeyboardKey INV_KEY = KEY_I;
 
 
 #define MOV_KEY_DOWN (IsKeyDown(MOV_UP_KEY) || IsKeyDown(MOV_DOWN_KEY) || IsKeyDown(MOV_LEFT_KEY) || IsKeyDown(MOV_RIGHT_KEY))
-#define LR_DOWN (IsKeyDown(MOV_KEY_LEFT) || IsKeyDown(MOV_RIGHT_KEY))
+#define LR_DOWN (IsKeyDown(MOV_LEFT_KEY) || IsKeyDown(MOV_RIGHT_KEY))
 #define SHIFT_DOWN (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT))
 #define RUN_DOWN (IsKeyDown(RUN_KEY) || IsKeyDown(RUN_KEY_2))
 #define INVENTORY_KEY INV_KEY

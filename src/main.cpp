@@ -33,7 +33,10 @@ int main(void)
     };
     // have to call to load the texture properly
     lvl::load(INSTANCE.current_level, TEST_LEVEL);
-    assert(data_integrity_test1(SPRITE_SHEET_PATH) == true);    
+    assert(data_integrity_test1(SPRITE_SHEET_PATH) == true);   
+    
+    // TRACK PHOTO
+    Texture2D t = LoadTexture(SPRITE_SHEET, "ian", INTERNAL_RES.x, INTERNAL_RES.y);
     while (!WindowShouldClose())
     {
 
@@ -43,6 +46,7 @@ int main(void)
         game::run(INSTANCE);
         //draw_track_photo(t);
     }
+    UnloadTexture(t);
     CloseWindow();
     return 0;
 }
